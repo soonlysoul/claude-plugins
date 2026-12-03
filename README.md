@@ -9,10 +9,11 @@ Le catalogue des plugins Claude Code de Soon. Il ne contient pas de code : chaqu
 | `plugin-plugin` | Frame, scaffold, test and publish Claude Code plugins to a documented model of its own: TDD components, evals, release, re-audit. | [soonlysoul/plugin-plugin](https://github.com/soonlysoul/plugin-plugin) |
 | `plugin-orchestrator` | Drives a software project from zero to delivery through project-level documents, shared Git, GitHub, TDD, recovery and debugging workflows, and multi-part coordination, delegating all language-specific work to the specialized plugins. | [soonlysoul/plugin-orchestrator](https://github.com/soonlysoul/plugin-orchestrator) |
 | `plugin-motion` | Make Remotion motion-design videos storyboard-first: set up a checked video project, storyboard a brief, build each scene in a render-and-review loop, sync animations to a voiceover, and render a final MP4 verified against the storyboard. | [soonlysoul/plugin-motion](https://github.com/soonlysoul/plugin-motion) |
+| `plugin-appforge` | Créer une application web ou mobile sans être développeur : interview, maquette, plan, construction autonome vérifiée, explications en langage simple. | [soonlysoul/plugin-appforge](https://github.com/soonlysoul/plugin-appforge) |
 
 ## Installer sur un appareil
 
-Prérequis : Claude Code 2.1.295 ou plus, et `git`. Chaque plugin a ses propres prérequis : `plugin-flutter` demande aussi `jq` et Flutter (et `gh` connecté pour GitHub, gitleaks recommandé), `plugin-nixos` demande un poste NixOS. Aucun compte GitHub n'est nécessaire, car les dépôts sont publics.
+Prérequis : Claude Code 2.1.295 ou plus, et `git`. Chaque plugin a ses propres prérequis : `plugin-flutter` demande aussi `jq` et Flutter (et `gh` connecté pour GitHub, gitleaks recommandé), `plugin-nixos` demande un poste NixOS, `plugin-appforge` demande Node.js 22 ou plus. Aucun compte GitHub n'est nécessaire, car les dépôts sont publics.
 
 ```bash
 claude plugin marketplace add soonlysoul/claude-plugins
@@ -21,6 +22,7 @@ claude plugin install plugin-nixos@soon --scope user
 claude plugin install plugin-plugin@soon --scope user
 claude plugin install plugin-orchestrator@soon --scope user
 claude plugin install plugin-motion@soon --scope user
+claude plugin install plugin-appforge@soon --scope user
 ```
 
 Sur un NixOS fraîchement installé, où ni Claude Code ni git ne sont encore déclarés, voir le [README de `plugin-nixos`](https://github.com/soonlysoul/plugin-nixos#installer).
