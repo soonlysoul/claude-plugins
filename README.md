@@ -1,67 +1,71 @@
 # Marketplace Claude Code `soon`
 
-Le catalogue des plugins Claude Code de Soon. Il ne contient pas de code : chaque plugin vit dans son propre dépôt, Ce que ce catalogue référence.
+Le catalogue des plugins Claude Code de Soon. Il ne contient pas de code : chaque plugin vit dans son propre dépôt, que ce catalogue référence.
 
 | Plugin | Rôle | Dépôt |
 | --- | --- | --- |
-| `plugin-flutter` | Flutter/Dart language plugin of plugin-orchestrator: scaffold of a Flutter app, tests, review, architecture, builds and CI by mandate at interface 1, dependency updates, adoption of an existing app. | [soonlysoul/plugin-flutter](https://github.com/soonlysoul/plugin-flutter) |
 | `plugin-nixos` | Gérer la configuration NixOS d'un poste depuis Claude Code : la trouver ou la reprendre de /etc/nixos dans un dépôt git, prouver une option avant de l'écrire, vérifier sans privilège, et s'arrêter sur la commande à lancer soi-même. Un garde refuse d'activer, d'installer impérativement et de détruire des générations. | [soonlysoul/plugin-nixos](https://github.com/soonlysoul/plugin-nixos) |
-| `plugin-plugin` | Frame, scaffold, test and publish Claude Code plugins to a documented model of its own: TDD components, evals, release, re-audit. | [soonlysoul/plugin-plugin](https://github.com/soonlysoul/plugin-plugin) |
-| `plugin-orchestrator` | Drives a software project from zero to delivery through project-level documents, shared Git, GitHub, TDD, recovery and debugging workflows, and multi-part coordination, delegating all language-specific work to the specialized plugins. | [soonlysoul/plugin-orchestrator](https://github.com/soonlysoul/plugin-orchestrator) |
-| `plugin-motion` | Make Remotion motion-design videos storyboard-first: set up a checked video project, storyboard a brief, build each scene in a render-and-review loop, sync animations to a voiceover, and render a final MP4 verified against the storyboard. | [soonlysoul/plugin-motion](https://github.com/soonlysoul/plugin-motion) |
 | `plugin-appforge` | Créer une application web ou mobile sans être développeur : interview, maquette, plan, construction autonome vérifiée, explications en langage simple. | [soonlysoul/plugin-appforge](https://github.com/soonlysoul/plugin-appforge) |
+| `plugin-forge` | Crée et modifie des plugins Claude Code, du cadrage à la pull request : inventaire, interview, plan, un seul accord, travail autonome testé, bilan. | [soonlysoul/plugin-forge](https://github.com/soonlysoul/plugin-forge) |
 
 ## Installer sur un appareil
 
-Prérequis : Claude Code 2.1.295 ou plus, et `git`. Chaque plugin a ses propres prérequis : `plugin-flutter` demande aussi `jq` et Flutter (et `gh` connecté pour GitHub, gitleaks recommandé), `plugin-nixos` demande un poste NixOS, `plugin-appforge` demande Node.js 22 ou plus. Aucun compte GitHub n'est nécessaire, car les dépôts sont publics.
+Prérequis : Claude Code 2.1.326 ou plus, et `git`. Chaque plugin a ses propres prérequis : `plugin-nixos` demande un poste NixOS, `plugin-appforge` demande Node.js 22 ou plus, `plugin-forge` demande aussi `jq` et `gh` connecté. Aucun compte GitHub n'est nécessaire pour installer, car les dépôts sont publics.
 
 ```bash
 claude plugin marketplace add soonlysoul/claude-plugins
-claude plugin install plugin-flutter@soon --scope user
 claude plugin install plugin-nixos@soon --scope user
-claude plugin install plugin-plugin@soon --scope user
-claude plugin install plugin-orchestrator@soon --scope user
-claude plugin install plugin-motion@soon --scope user
 claude plugin install plugin-appforge@soon --scope user
+claude plugin install plugin-forge@soon --scope user
 ```
 
 Sur un NixOS fraîchement installé, où ni Claude Code ni git ne sont encore déclarés, voir le [README de `plugin-nixos`](https://github.com/soonlysoul/plugin-nixos#installer).
 
-En session : `/plugin marketplace add soonlysoul/claude-plugins`, puis `/plugin install plugin-flutter@soon`.
+En session : `/plugin marketplace add soonlysoul/claude-plugins`, puis `/plugin install plugin-nixos@soon`.
 
 **Appareil sans clé SSH GitHub.** Pour un dépôt GitHub, Claude Code essaie d'abord SSH. Exportez `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`, dans le profil du shell par exemple, pour passer directement par HTTPS. Sans cette variable, l'installation depuis `/plugin` et les mises à jour échouent sur un tel appareil.
 
-Vérifier : `claude plugin list`, puis `claude plugin details plugin-flutter`.
+Vérifier : `claude plugin list`, puis `claude plugin details plugin-nixos`.
 
 ## Mettre à jour
 
 ```bash
 claude plugin marketplace update soon
-claude plugin update plugin-flutter@soon
+claude plugin update plugin-nixos@soon
 ```
 
 Pour que ce soit automatique : `/plugin` → Marketplaces → `soon` → *Enable auto-update*.
 
 Un appareil ne reçoit une nouvelle copie d'un plugin que lorsque sa `version` change dans son `plugin.json`. Pousser des commits sans changer la version ne met donc personne à jour.
 
-**Depuis `flutter-forge`.** Le plugin s'appelle `plugin-flutter` depuis la 0.1.2, et une mise à jour ne suit pas un renommage. Sur un appareil qui l'avait installé :
+## Plugins retirés
+
+Le 9 décembre 2026, `plugin-flutter`, `plugin-motion` et `plugin-orchestrator` ont quitté le catalogue, et `plugin-forge` a remplacé `plugin-plugin`. Leurs dépôts sont archivés : ils restent lisibles, mais ne changent plus.
+
+Le catalogue le dit à Claude Code : `renames` renvoie `plugin-plugin` vers `plugin-forge` et les trois autres vers `null`, et `forceRemoveDeletedPlugins` demande de désinstaller un plugin retiré. Après `claude plugin marketplace update soon`, à la session suivante, un appareil charge donc `plugin-plugin` sous le nom `plugin-forge` et retire les trois autres. Si `claude plugin list` les montre encore :
 
 ```bash
-claude plugin marketplace update soon
-claude plugin uninstall flutter-forge@soon --scope user
-claude plugin install plugin-flutter@soon --scope user
+claude plugin install plugin-forge@soon --scope user          # s'il manque
+claude plugin uninstall plugin-plugin@soon --scope user
+claude plugin uninstall plugin-flutter@soon --scope user
+claude plugin uninstall plugin-motion@soon --scope user
+claude plugin uninstall plugin-orchestrator@soon --scope user
 ```
+
+Une installation limitée à un projet (`--scope project` ou `--scope local`) se désinstalle depuis ce projet, avec la même portée.
 
 ## Désinstaller
 
 ```bash
-claude plugin uninstall plugin-flutter@soon --scope user
+claude plugin uninstall plugin-nixos@soon --scope user
 claude plugin marketplace remove soon     # retire aussi les plugins installés depuis ce catalogue
 ```
 
-## Ajouter un plugin
+## Ajouter, aligner ou retirer un plugin
 
-1. Publier le plugin dans son propre dépôt, avec un `.claude-plugin/plugin.json` dont `name` est en kebab-case.
+Le skill `/plugin-forge:marketplace` de [`plugin-forge`](https://github.com/soonlysoul/plugin-forge) fait ce travail sur demande. Il lit l'état du catalogue sur GitHub, puis ajoute un plugin, aligne les descriptions sur les `plugin.json` ou retire et renomme un plugin. Tout part dans une seule pull request, après un plan approuvé. À la main, pour ajouter un plugin :
+
+1. Publier le plugin dans son propre dépôt, avec un `.claude-plugin/plugin.json` dont `name` est en kebab-case et égal au nom du dépôt, et étiqueter sa version (`claude plugin tag . --push`).
 2. Ajouter une entrée dans `.claude-plugin/marketplace.json`, avec **le même `name`** que celui du `plugin.json` :
 
    ```json
@@ -73,10 +77,10 @@ claude plugin marketplace remove soon     # retire aussi les plugins installés 
    ```
 
    Ne pas répéter `version` dans l'entrée : celle du `plugin.json` fait foi.
-3. Valider, puis pousser :
+3. Ajouter sa ligne au tableau et sa ligne d'installation ci-dessus, valider, puis ouvrir une pull request (plusieurs PR parallèles sur ce catalogue se gênent : les regrouper) :
 
    ```bash
-   claude plugin validate .
+   claude plugin validate . --strict
    ```
 
 4. Sur chaque appareil : `claude plugin marketplace update soon`, puis `claude plugin install mon-plugin@soon`.
