@@ -4,12 +4,9 @@ Le catalogue des plugins Claude Code de Soon. Il ne contient pas de code : chaqu
 
 | Plugin | Rôle | Dépôt |
 | --- | --- | --- |
-| `plugin-flutter` | Flutter/Dart language plugin of plugin-orchestrator: scaffold of a Flutter app, tests, review, architecture, builds and CI by mandate at interface 1, dependency updates, adoption of an existing app. | [soonlysoul/plugin-flutter](https://github.com/soonlysoul/plugin-flutter) |
 | `plugin-nixos` | Gérer la configuration NixOS d'un poste depuis Claude Code : la trouver ou la reprendre de /etc/nixos dans un dépôt git, prouver une option avant de l'écrire, vérifier sans privilège, et s'arrêter sur la commande à lancer soi-même. Un garde refuse d'activer, d'installer impérativement et de détruire des générations. | [soonlysoul/plugin-nixos](https://github.com/soonlysoul/plugin-nixos) |
-| `plugin-plugin` | Frame, scaffold, test and publish Claude Code plugins to a documented model of its own: TDD components, evals, release, re-audit. | [soonlysoul/plugin-plugin](https://github.com/soonlysoul/plugin-plugin) |
-| `plugin-orchestrator` | Drives a software project from zero to delivery through project-level documents, shared Git, GitHub, TDD, recovery and debugging workflows, and multi-part coordination, delegating all language-specific work to the specialized plugins. | [soonlysoul/plugin-orchestrator](https://github.com/soonlysoul/plugin-orchestrator) |
-| `plugin-motion` | Make Remotion motion-design videos storyboard-first: set up a checked video project, storyboard a brief, build each scene in a render-and-review loop, sync animations to a voiceover, and render a final MP4 verified against the storyboard. | [soonlysoul/plugin-motion](https://github.com/soonlysoul/plugin-motion) |
 | `plugin-appforge` | Créer une application web ou mobile sans être développeur : interview, maquette, plan, construction autonome vérifiée, explications en langage simple. | [soonlysoul/plugin-appforge](https://github.com/soonlysoul/plugin-appforge) |
+| `plugin-forge` | Crée et modifie des plugins Claude Code, du cadrage à la pull request : inventaire, interview, plan, un seul accord, travail autonome testé, bilan. | [soonlysoul/plugin-forge](https://github.com/soonlysoul/plugin-forge) |
 
 ## Installer sur un appareil
 
@@ -17,11 +14,7 @@ Prérequis : Claude Code 2.1.295 ou plus, et `git`. Chaque plugin a ses propres 
 
 ```bash
 claude plugin marketplace add soonlysoul/claude-plugins
-claude plugin install plugin-flutter@soon --scope user
 claude plugin install plugin-nixos@soon --scope user
-claude plugin install plugin-plugin@soon --scope user
-claude plugin install plugin-orchestrator@soon --scope user
-claude plugin install plugin-motion@soon --scope user
 claude plugin install plugin-appforge@soon --scope user
 ```
 
@@ -49,7 +42,7 @@ Un appareil ne reçoit une nouvelle copie d'un plugin que lorsque sa `version` c
 ```bash
 claude plugin marketplace update soon
 claude plugin uninstall flutter-forge@soon --scope user
-claude plugin install plugin-flutter@soon --scope user
+claude plugin install plugin-forge@soon --scope user
 ```
 
 ## Désinstaller
