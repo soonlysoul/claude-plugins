@@ -14,27 +14,36 @@
       "description": "Gérer la configuration NixOS d'un poste depuis Claude Code : la trouver ou la reprendre de /etc/nixos dans un dépôt git, prouver une option avant de l'écrire, vérifier sans privilège, et s'arrêter sur la commande à lancer soi-même. Un garde refuse d'activer, d'installer impérativement et de détruire des générations."
     },
     {
-      "name": "plugin-appforge",
-      "source": {
-        "source": "github",
-        "repo": "soonlysoul/plugin-appforge"
-      },
-      "description": "Créer une application web ou mobile sans être développeur : interview, maquette, plan, construction autonome vérifiée, explications en langage simple."
-    },
-    {
       "name": "plugin-forge",
       "source": {
         "source": "github",
         "repo": "soonlysoul/plugin-forge"
       },
       "description": "Crée et modifie des plugins Claude Code, du cadrage à la pull request : inventaire, interview, plan, un seul accord, travail autonome testé, bilan."
+    },
+    {
+      "name": "plugin-engineering",
+      "source": {
+        "source": "github",
+        "repo": "soonlysoul/plugin-engineering"
+      },
+      "description": "Ingénierie logicielle pilotée par preuves : profil par application, packs technologiques détectés, tâches vérifiables, implémentation et évaluation séparées, état repris hors de la conversation."
+    },
+    {
+      "name": "plugin-klart",
+      "source": {
+        "source": "github",
+        "repo": "soonlysoul/plugin-klart"
+      },
+      "description": "Develops klart end to end: a pilot chains the plan's phases in fresh sessions, waits out usage limits and resumes, proves each part in its own environment, and merges each PR through a deterministic gate, behind guards that really block."
     }
   ],
   "renames": {
     "plugin-plugin": "plugin-forge",
     "plugin-orchestrator": null,
     "plugin-flutter": null,
-    "plugin-motion": null
+    "plugin-motion": null,
+    "plugin-appforge": null
   },
   "forceRemoveDeletedPlugins": true
 }
